@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breakfast Brawl Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="ui">
+    <div id="main-menu" class="panel active">
+      <h1>Breakfast Brawl Arena</h1>
+      <button data-action="play">Play</button>
+      <button data-action="controls">Controls</button>
+      <button data-action="options">Options</button>
+      <button data-action="quit">Quit / Restart</button>
+    </div>
+
+    <div id="controls-panel" class="panel">
+      <h2>Controls</h2>
+      <div class="control-grid">
+        <div>
+          <h3>Player 1</h3>
+          <ul>
+            <li>Move: A / D</li>
+            <li>Jump: W</li>
+            <li>Down: S</li>
+            <li>Attack: F</li>
+            <li>Special: G</li>
+            <li>Block: H</li>
+            <li>Dash: double-tap A/D</li>
+            <li>Pause: P</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Player 2</h3>
+          <ul>
+            <li>Move: Left / Right</li>
+            <li>Jump: Up</li>
+            <li>Down: Down</li>
+            <li>Attack: Numpad 1 / ,</li>
+            <li>Special: Numpad 2 / .</li>
+            <li>Block: Numpad 3 / /</li>
+            <li>Dash: double-tap Left/Right</li>
+            <li>Pause: Enter</li>
+          </ul>
+        </div>
+      </div>
+      <button data-action="back">Back</button>
+    </div>
+
+    <div id="options-panel" class="panel">
+      <h2>Options</h2>
+      <label>Music Volume <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.4" /></label>
+      <label>SFX Volume <input id="sfx-volume" type="range" min="0" max="1" step="0.01" value="0.7" /></label>
+      <label><input id="cpu-toggle" type="checkbox" checked /> Player 2 is CPU</label>
+      <button data-action="back">Back</button>
+    </div>
+
+    <div id="character-select" class="panel">
+      <h2>Select Your Breakfast Heroes</h2>
+      <div class="roster" id="roster"></div>
+      <div class="selection-info">
+        <div id="p1-choice" class="choice">P1: Random</div>
+        <div id="p2-choice" class="choice">P2: Random</div>
+      </div>
+      <button data-action="stage">Pick Stage</button>
+      <button data-action="back">Back</button>
+    </div>
+
+    <div id="stage-select" class="panel">
+      <h2>Select Stage</h2>
+      <div class="stages" id="stage-list"></div>
+      <button data-action="start-match">Start Match</button>
+      <button data-action="back">Back</button>
+    </div>
+
+    <div id="pause-menu" class="panel">
+      <h2>Paused</h2>
+      <button data-action="resume">Resume</button>
+      <button data-action="restart">Restart Match</button>
+      <button data-action="quit">Quit to Menu</button>
+    </div>
+
+    <div id="end-screen" class="panel">
+      <h2 id="winner-text">Winner!</h2>
+      <button data-action="restart">Rematch</button>
+      <button data-action="quit">Back to Menu</button>
+    </div>
+  </div>
+
+  <canvas id="game" width="960" height="540"></canvas>
+  <script src="main.js"></script>
+</body>
+</html>

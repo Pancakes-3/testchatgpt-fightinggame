@@ -1,0 +1,166 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 30% 20%, #fdf3c5, #f7d18f 50%, #f3a663);
+  color: #361b0b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#game {
+  border: 6px solid #361b0b;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  background: #e9d7b7;
+}
+
+#ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 24px;
+  border-radius: 14px;
+  min-width: 360px;
+  max-width: 720px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transform: translateY(-10px);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  position: absolute;
+}
+
+.panel.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+button {
+  padding: 12px 18px;
+  margin: 8px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f0803c, #f5b14d);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #c2622c;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #c2622c;
+}
+
+.roster, .stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.card {
+  background: #fff4e1;
+  border: 2px solid #361b0b;
+  border-radius: 12px;
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card.selected {
+  outline: 3px solid #f0803c;
+}
+
+.choice {
+  padding: 10px;
+  background: #ffe9cd;
+  border: 2px solid #361b0b;
+  border-radius: 10px;
+  margin: 4px;
+  font-weight: bold;
+}
+
+.control-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  text-align: left;
+}
+
+#pause-menu, #end-screen {
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+}
+
+.label-bar {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  color: white;
+  font-weight: bold;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.health-bar {
+  width: 320px;
+  height: 18px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.health-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7ad66f, #2e9b4b);
+  width: 100%;
+}
+
+.player-hud {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lives {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.stage-thumb {
+  height: 90px;
+  background: linear-gradient(135deg, #8dc0ff, #ffdea5);
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+#game.paused {
+  filter: blur(2px) saturate(0.8);
+}
